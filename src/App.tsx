@@ -48,7 +48,7 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+    event.preventDefault(); //выключаем перезагрузку страницы
 
     const trimmedCity = city.trim();
 
@@ -69,6 +69,7 @@ export function App() {
     async function load() {
       setIsLoading(true);
       setError(null);
+      setLocations([]);
 
       try {
         const citiesList = await getCities(request.city);
