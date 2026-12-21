@@ -8,7 +8,7 @@ export function CharactersLayout() {
   return (
     <>
       <h2>Characters Layout</h2>
-      <CharacterList page={data.page} search={data.search} />
+      <CharacterList page={data.page} search={data.search} characters={data.characters} />
       <Outlet />
     </>
   );

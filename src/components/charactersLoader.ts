@@ -1,7 +1,8 @@
 import type { LoaderFunctionArgs } from 'react-router';
 import { redirect } from 'react-router';
+import { getCharacters } from '../api/charactersApi';
 
-export function charactersLoader({ request }: LoaderFunctionArgs) {
+export async function charactersLoader({ request }: LoaderFunctionArgs) {
   const url = new URL(request.url);
   const rawPage = url.searchParams.get('page');
   const parsedPage = Number(rawPage);
@@ -15,5 +16,7 @@ export function charactersLoader({ request }: LoaderFunctionArgs) {
 
   const search = url.searchParams.get('search');
 
-  return { page, search };
+  const characters = await getCharacters({ page, search });
+
+  return { page, search, characters };
 }
