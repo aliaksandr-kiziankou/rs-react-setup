@@ -1,3 +1,10 @@
+import { Link } from 'react-router';
+
 export function Header() {
-  return <h1>Header</h1>;
+  return (
+    <header>
+      <Link to="/characters?page=1">Characters</Link>
+      <Link to="/about">About</Link>
+    </header>
+  );
 }
