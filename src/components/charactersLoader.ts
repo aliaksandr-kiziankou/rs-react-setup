@@ -18,5 +18,14 @@ export async function charactersLoader({ request }: LoaderFunctionArgs) {
 
   const characters = await getCharacters({ page, search });
 
+  if (characters === null && page > 1) {
+    const firstPageCharacters = await getCharacters({ page: 1, search });
+
+    if (firstPageCharacters !== null) {
+      url.searchParams.set('page', '1');
+      return redirect(url.pathname + url.search);
+    }
+  }
+
   return { page, search, characters };
 }
