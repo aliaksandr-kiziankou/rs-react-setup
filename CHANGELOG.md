@@ -55,3 +55,35 @@
 - **Decision & justification:** React Router 7.18.8 — по словам студента, задание рассчитано на версию 7, поэтому использовать версию 8 незачем.
 - **Concepts explained:** Data Mode доступен через `createBrowserRouter` и `RouterProvider`.
 - **TODO:** Установить выбранную версию и начать настройку route tree.
+
+## 2026-12-20 — Каркас маршрутизации
+
+- **Did:** Установлен React Router 7.18.8; `main.tsx` подключает `RouterProvider`; добавлен route tree с root redirect, общим `Root`, вложенным каталогом и деталями, About и wildcard 404. `CharactersLayout` рендерит список и `Outlet`. Страницы пока заглушки.
+- **Options considered:** Реализовать ранее выбранный Data Mode через `createBrowserRouter` / `RouterProvider` и вложенный layout с `Outlet`; альтернативу Declarative Mode не рассматривали повторно, так как выбор Data Mode уже записан.
+- **Decision & justification:** Студент реализовал выбранную Data Mode схему. Список остаётся в `CharactersLayout`, а дочерний route деталей рендерится через `Outlet`.
+- **Concepts explained:** RouterProvider подключает data router к React; вложенный маршрут рендерится в `Outlet` родительского layout.
+- **TODO:** Подключить API к list loader и добавить detail loader, `errorElement`, About-навигацию и содержимое 404 со ссылкой назад.
+
+## 2026-12-20 — Удаление неиспользуемых заглушек
+
+- **Did:** Удалены неиспользуемые `CharactersPage.tsx` и `NotFoundPage.tsx`; заглушка About перемещена из `pages` в `components` и импортируется роутером.
+- **Options considered:** Удалить отдельные незадействованные заглушки либо оставить и позже подключить; студент выбрал удаление как ненужных.
+- **Decision & justification:** Удалить `CharactersPage` и `NotFoundPage` — студент считает их ненужными.
+- **Concepts explained:** Неиспользуемые page-модули не участвуют в текущем route tree.
+- **TODO:** Подключить list loader к API и добавить detail loader.
+
+## 2026-12-20 — Динамический параметр деталей
+
+- **Did:** Путь деталей изменён на динамический сегмент `:characterId`.
+- **Options considered:** Литерал `characterId` или динамический route-параметр для ID выбранного персонажа.
+- **Decision & justification:** Использовать `:characterId`, чтобы сегмент URL соответствовал ранее выбранному маршруту деталей по ID и мог быть прочитан через route params.
+- **Concepts explained:** В route path двоеточие обозначает динамический параметр.
+- **TODO:** Подключить list loader к API и добавить detail loader.
+
+## 2026-12-21 — Подготовка query-параметров для списка
+
+- **Did:** `charactersLoader` читает `page` и `search`; отсутствующий или синтаксически некорректный `page` нормализуется до `1` с redirect, сохраняя остальные query-параметры. `CharactersLayout` получает loader data через `useLoaderData` и передаёт `page/search` в `CharacterList`.
+- **Options considered:** Использовать loader и URL как источник параметров либо хранить значения списка в локальном state. Реализован ранее выбранный URL-driven Data Mode подход.
+- **Decision & justification:** Студент продолжил выбранную схему: loader читает query-параметры, а список получает их как props.
+- **Concepts explained:** `useLoaderData<typeof charactersLoader>()` типизирует данные loader’а для route-компонента.
+- **TODO:** Добавить API-запрос и проверку `page` относительно последней страницы; создать контролы поиска/пагинации со сбросом страницы; подключить detail loader и потребление `characterId`.

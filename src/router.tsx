@@ -2,7 +2,8 @@ import { createBrowserRouter, redirect } from 'react-router';
 import { Root } from './components/Root.tsx';
 import { CharactersLayout } from './components/CharactersLayout.tsx';
 import { CharacterDetails } from './components/CharacterDetails.tsx';
-import { About } from './pages/AboutPage.tsx';
+import { charactersLoader } from './components/charactersLoader.ts';
+import { About } from './components/AboutPage.tsx';
 import { NotFound } from './components/NotFound.tsx';
 
 export const router = createBrowserRouter([
@@ -17,9 +18,10 @@ export const router = createBrowserRouter([
       {
         path: 'characters',
         element: <CharactersLayout />,
+        loader: charactersLoader,
         children: [
           {
-            path: ':id',
+            path: ':characterId',
             element: <CharacterDetails />,
           },
         ],
