@@ -6,10 +6,9 @@ export function CharactersLayout() {
   const data = useLoaderData<typeof charactersLoader>();
 
   return (
-    <>
-      <h2>Characters Layout</h2>
+    <main className="page-content">
       <CharacterList page={data.page} search={data.search} characters={data.characters} />
       <Outlet />
-    </>
+    </main>
   );
 }

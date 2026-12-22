@@ -1,3 +1,10 @@
 export function Footer() {
-  return <h2>Footer</h2>;
+  return (
+    <footer>
+      <p>© {new Date().getFullYear()} Character Catalog. All rights reserved.</p>
+      <a href="https://rs.school/" target="_blank" rel="noopener noreferrer">
+        RS School
+      </a>
+    </footer>
+  );
 }

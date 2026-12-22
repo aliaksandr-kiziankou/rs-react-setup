@@ -1,6 +1,6 @@
 export function About() {
   return (
-    <main>
+    <main className="page-content">
       <h1>About</h1>
 
       <h2>Character Catalog</h2>

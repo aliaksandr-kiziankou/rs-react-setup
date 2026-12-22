@@ -24,11 +24,10 @@ export function CharacterList({
     nextParams.set('page', '1');
     setSearchParams(nextParams);
   };
-
   return (
     <>
-      <h2>Characters List</h2>
       <input
+        className="search-input"
         type="text"
         value={search ?? ''}
         onChange={handleSearchChange}
@@ -37,16 +36,19 @@ export function CharacterList({
       {characters === null ? (
         <p>Characters not found</p>
       ) : (
-        characters.results.map((character) => (
-          <span key={character.id}>
-            {character.id}
-            <strong>{character.name}</strong>
-            <img src={character.image} alt={character.name} />
-          </span>
-        ))
+        <div className="character-grid">
+          {characters.results.map((character) => (
+            <article className="character-card" key={character.id}>
+              <img src={character.image} alt={character.name} />
+              <div className="character-card-content">
+                <h3>{character.name}</h3>
+                <p>ID:{character.id}</p>
+              </div>
+            </article>
+          ))}
+        </div>
       )}
       <p>Page: {page}</p>
-      <p>Search: {search}</p>
     </>
   );
 }
