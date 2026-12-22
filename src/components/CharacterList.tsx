@@ -24,6 +24,13 @@ export function CharacterList({
     nextParams.set('page', '1');
     setSearchParams(nextParams);
   };
+
+  const handlePageChange = (newPage: number) => {
+    const params = new URLSearchParams(searchParams);
+    params.set('page', String(newPage));
+    setSearchParams(params);
+  };
+
   return (
     <>
       <input
@@ -33,6 +40,21 @@ export function CharacterList({
         onChange={handleSearchChange}
         placeholder="Search characters..."
       />
+      <button
+        className="btnPagination"
+        onClick={() => handlePageChange(page - 1)}
+        disabled={characters === null || characters.info.prev === null}
+      >
+        Prev
+      </button>
+      <p>Page: {page}</p>
+      <button
+        className="btnPagination"
+        onClick={() => handlePageChange(page + 1)}
+        disabled={characters === null || characters.info.next === null}
+      >
+        Next
+      </button>
       {characters === null ? (
         <p>Characters not found</p>
       ) : (
@@ -48,7 +70,6 @@ export function CharacterList({
           ))}
         </div>
       )}
-      <p>Page: {page}</p>
     </>
   );
 }
