@@ -15,7 +15,14 @@ export function CharactersLayout() {
     <main className="page-content">
       <div className="characters-layout">
         <CharacterList page={data.page} search={data.search} characters={data.characters} />
-        {isLoading ? <p>Loading character...</p> : <Outlet />}
+        {isLoading ? (
+          <output className="loader-container" aria-label="Loading character">
+            <div className="loader" />
+            <p>Loading character...</p>
+          </output>
+        ) : (
+          <Outlet />
+        )}
       </div>
     </main>
   );
