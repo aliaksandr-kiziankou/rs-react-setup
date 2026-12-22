@@ -1,4 +1,4 @@
-import type { CharactersResponse } from '../components/types/characters';
+import type { CharactersResponse, Character } from '../components/types/characters';
 
 export async function getCharacters({
   page,
@@ -25,6 +25,24 @@ export async function getCharacters({
   }
 
   const data: CharactersResponse = await response.json();
+
+  return data;
+}
+
+export async function getCharacter(characterId: string): Promise<Character | null> {
+  const url = new URL(`https://rickandmortyapi.com/api/character/${characterId}`);
+
+  const response = await fetch(url);
+
+  if (response.status === 404) {
+    return null;
+  }
+
+  if (!response.ok) {
+    throw new Error(`HTTP Error ${response.status}`);
+  }
+
+  const data: Character = await response.json();
 
   return data;
 }

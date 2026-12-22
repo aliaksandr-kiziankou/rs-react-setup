@@ -128,6 +128,22 @@
 - **Concepts explained:** `Link` выполняет навигацию по SPA-маршрутам без полной загрузки страницы.
 - **TODO:** Добавить текстовое имя автора в About для явной идентификации; продолжить detail loader и остальные пользовательские сценарии.
 
+## 2026-12-22 — Master-detail маршрут
+
+- **Did:** Добавлены запрос одного персонажа по `characterId`, дочерний loader, ссылки с карточек на детали и Close-ссылка с сохранением query-параметров. В `CharactersLayout` показывается pending UI через `useNavigation()`.
+- **Options considered:** В текущем коде используется pending navigation в постоянном layout; ранее студент выбрал `Suspense` + `Await` внутри `CharacterDetails`.
+- **Decision & justification:** Студент оставляет `useNavigation()`, поскольку этот подход уже реализован в постоянном `CharactersLayout`.
+- **Concepts explained:** Ожидаемый loader задерживает рендер detail route; `useNavigation()` позволяет родителю показать pending UI, а `Suspense` + `Await` — локальный fallback для Promise в loader data.
+- **TODO:** Добавить route `errorElement` для ошибок loader’а, включая неизвестный characterId; проверить master-detail сценарий.
+
+## 2026-12-22 — Отображение ошибок маршрута
+
+- **Did:** Решение о пользовательском отображении ошибок и `errorElement` отложено.
+- **Options considered:** Расположение error boundary не обсуждали; вернуться к этому выбору перед реализацией обработки ошибок.
+- **Decision & justification:** Deferred by student — пользователь разберётся с отображением ошибки позже.
+- **Concepts explained:** `errorElement` задаёт интерфейс для ошибок маршрута, в том числе брошенных loader’ом.
+- **TODO:** Вернуться к расположению error boundary до добавления error UI.
+
 ## 2026-12-22 — URL-синхронизированная пагинация
 
 - **Did:** Добавлены кнопки Prev/Next; они меняют `page` в query-параметрах и сохраняют остальные параметры, включая `search`. Доступность кнопок зависит от `info.prev` и `info.next`; поиск продолжает сбрасывать страницу на `1`.

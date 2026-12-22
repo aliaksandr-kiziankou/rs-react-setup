@@ -1,5 +1,5 @@
 import type { CharactersResponse } from '../components/types/characters';
-import { useSearchParams } from 'react-router';
+import { useSearchParams, Link } from 'react-router';
 import type { ChangeEvent } from 'react';
 
 export function CharacterList({
@@ -32,7 +32,7 @@ export function CharacterList({
   };
 
   return (
-    <>
+    <div className="characters-list">
       <input
         className="search-input"
         type="text"
@@ -40,36 +40,45 @@ export function CharacterList({
         onChange={handleSearchChange}
         placeholder="Search characters..."
       />
-      <button
-        className="btnPagination"
-        onClick={() => handlePageChange(page - 1)}
-        disabled={characters === null || characters.info.prev === null}
-      >
-        Prev
-      </button>
-      <p>Page: {page}</p>
-      <button
-        className="btnPagination"
-        onClick={() => handlePageChange(page + 1)}
-        disabled={characters === null || characters.info.next === null}
-      >
-        Next
-      </button>
+      <div className="pagination">
+        <button
+          className="btnPagination"
+          onClick={() => handlePageChange(page - 1)}
+          disabled={characters === null || characters.info.prev === null}
+        >
+          Prev
+        </button>
+        <p>Page: {page}</p>
+        <button
+          className="btnPagination"
+          onClick={() => handlePageChange(page + 1)}
+          disabled={characters === null || characters.info.next === null}
+        >
+          Next
+        </button>
+      </div>
       {characters === null ? (
         <p>Characters not found</p>
       ) : (
         <div className="character-grid">
           {characters.results.map((character) => (
-            <article className="character-card" key={character.id}>
-              <img src={character.image} alt={character.name} />
-              <div className="character-card-content">
-                <h3>{character.name}</h3>
-                <p>ID:{character.id}</p>
-              </div>
-            </article>
+            <Link
+              to={{
+                pathname: String(character.id),
+                search: `${searchParams.toString()}`,
+              }}
+              key={character.id}
+            >
+              <article className="character-card">
+                <img src={character.image} alt={character.name} />
+                <div className="character-card-content">
+                  <h3>{character.name}</h3>
+                </div>
+              </article>
+            </Link>
           ))}
         </div>
       )}
-    </>
+    </div>
   );
 }

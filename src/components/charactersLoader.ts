@@ -1,6 +1,6 @@
 import type { LoaderFunctionArgs } from 'react-router';
 import { redirect } from 'react-router';
-import { getCharacters } from '../api/charactersApi';
+import { getCharacter, getCharacters } from '../api/charactersApi';
 
 export async function charactersLoader({ request }: LoaderFunctionArgs) {
   const url = new URL(request.url);
@@ -28,4 +28,20 @@ export async function charactersLoader({ request }: LoaderFunctionArgs) {
   }
 
   return { page, search, characters };
+}
+
+export async function characterLoader({ params }: LoaderFunctionArgs) {
+  const id = params.characterId;
+
+  if (!id || Number(id) === 0 || !/^\d+$/u.test(id)) {
+    throw new Response('Not Found', { status: 404 });
+  }
+
+  const character = await getCharacter(id);
+
+  if (!character) {
+    throw new Response('Not Found', { status: 404 });
+  }
+
+  return character;
 }

@@ -3,6 +3,7 @@ export type Character = {
   name: string;
   status: 'Alive' | 'Dead' | 'unknown';
   species: string;
+  gender: string;
   image: string;
 };
 
