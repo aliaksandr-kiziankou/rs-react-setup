@@ -1,0 +1,12 @@
+export type CartItem = {
+  productId: number;
+  quantity: number;
+};
+
+export interface CartState {
+  items: CartItem[];
+  addProduct: (productId: number) => void;
+  removeProduct: (productId: number) => void;
+  increaseQuantity: (productId: number) => void;
+  decreaseQuantity: (productId: number) => void;
+}
