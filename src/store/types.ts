@@ -10,3 +10,10 @@ export interface CartState {
   increaseQuantity: (productId: number) => void;
   decreaseQuantity: (productId: number) => void;
 }
+
+export interface Product {
+  id: number;
+  name: string;
+  price: number;
+  image: string;
+}

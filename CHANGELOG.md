@@ -26,11 +26,11 @@
 
 ## 2026-12-26 — Сохранение корзины
 
-- **Did:** Выбран Zustand `persist` middleware; через `partialize` в `localStorage` будет сохраняться только массив корзины.
+- **Did:** Настроен Zustand `persist` middleware; через `partialize` в `localStorage` сохраняется только массив корзины.
 - **Options considered:** Zustand `persist` middleware или отдельная синхронизация через store subscription / React hook. Критерии: где находится синхронизация, как восстанавливается состояние и как тестировать. Чтение: `docs/state-management.md` → Zustand path, в том числе middleware и testing.
 - **Decision & justification:** `persist` инкапсулирует сохранение и восстановление внутри store, не привязывается к React-компонентам и проще тестируется; `partialize` не сохраняет actions.
 - **Concepts explained:** Middleware может ограничить сериализуемую часть store, а при инициализации восстановить сохранённые данные.
-- **TODO:** Согласовать layout и сценарии тестирования навигации.
+- **TODO:** Определить E2E-сценарии и стратегию unit-тестов.
 
 ## 2026-12-26 — Навигация
 
