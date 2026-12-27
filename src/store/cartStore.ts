@@ -1,11 +1,13 @@
 import { create } from 'zustand';
 import type { CartState } from './types';
 import { persist } from 'zustand/middleware';
+import products from '../data/products.json';
 
 export const useCartStore = create<CartState>()(
   persist(
     (set) => ({
       items: [],
+      products,
       addProduct: (productId) =>
         set((state) => {
           const itemInCart = state.items.find((item) => item.productId === productId);

@@ -4,6 +4,7 @@ export type CartItem = {
 };
 
 export interface CartState {
+  products: Product[];
   items: CartItem[];
   addProduct: (productId: number) => void;
   removeProduct: (productId: number) => void;

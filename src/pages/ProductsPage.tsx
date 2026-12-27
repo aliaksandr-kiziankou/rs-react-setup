@@ -1,3 +1,23 @@
+import { useCartStore } from '../store/cartStore';
+
 export function ProductsPage() {
-  return <h2>Products Page</h2>;
+  const addProduct = useCartStore((state) => state.addProduct);
+  const products = useCartStore((state) => state.products);
+
+  return (
+    <div className="products-grid">
+      {products.map((product) => (
+        <article key={product.id} className="product-card">
+          <img src={`${import.meta.env.BASE_URL}${product.image.slice(1)}`} alt={product.name} />
+          <div className="product-info">
+            <h2>{product.name}</h2>
+            <p>${product.price}</p>
+          </div>
+          <button className="add-btn" onClick={() => addProduct(product.id)}>
+            Add to cart
+          </button>
+        </article>
+      ))}
+    </div>
+  );
 }
