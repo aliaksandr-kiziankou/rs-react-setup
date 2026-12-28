@@ -38,7 +38,7 @@ describe('CartPage quantity controls', () => {
 
     render(<CartPage />);
 
-    const increaseButton = screen.getByRole('button', { name: '+' });
+    const increaseButton = screen.getByRole('button', { name: 'Increase quantity' });
     await user.click(increaseButton);
 
     expect(screen.getByText('Quantity: 2')).toBeInTheDocument();
@@ -53,7 +53,7 @@ describe('CartPage quantity controls', () => {
 
     render(<CartPage />);
 
-    const decreaseButton = screen.getByRole('button', { name: '-' });
+    const decreaseButton = screen.getByRole('button', { name: 'Decrease quantity' });
     await user.click(decreaseButton);
 
     expect(screen.getByText('Quantity: 1')).toBeInTheDocument();

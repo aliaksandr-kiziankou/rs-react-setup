@@ -3,7 +3,6 @@ import { useCartStore } from '../store/cartStore';
 export function CartPage() {
   const cartItems = useCartStore((state) => state.cartItems);
   const products = useCartStore((state) => state.products);
-
   const increaseQuantity = useCartStore((state) => state.increaseQuantity);
   const decreaseQuantity = useCartStore((state) => state.decreaseQuantity);
   const removeProduct = useCartStore((state) => state.removeProduct);
@@ -31,11 +30,19 @@ export function CartPage() {
               <button
                 onClick={() => decreaseQuantity(item.productId)}
                 disabled={item.quantity === 1}
+                aria-label="Decrease quantity"
               >
                 -
               </button>
-              <button onClick={() => increaseQuantity(item.productId)}>+</button>
-              <button onClick={() => removeProduct(item.productId)}>Remove</button>
+              <button
+                onClick={() => increaseQuantity(item.productId)}
+                aria-label="Increase quantity"
+              >
+                +
+              </button>
+              <button onClick={() => removeProduct(item.productId)} aria-label="Remove Item">
+                Remove
+              </button>
             </div>
           </article>
         );

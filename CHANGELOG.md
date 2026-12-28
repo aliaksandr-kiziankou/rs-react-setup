@@ -90,4 +90,17 @@
 - **Decision & justification:** Тема остаётся в Context согласно ранее выбранному решению: она редко меняется и нужна всему приложению.
 - **Concepts explained:** Provider передаёт тему и действие переключения потребителям; DOM-атрибут обновляется в effect.
 - **Verification:** `pnpm test` — 7 test files passed, 20 tests passed. `pnpm coverage` — 98.8% statements, 91.66% branches, 100% functions и lines.
-- **TODO:** Заменить smoke-only E2E на сценарии добавления в корзину, изменения количества, переходов/перезагрузки и переключения темы.
+- **TODO:** Сверить E2E-структуру с выбором одного journey spec и выполнить финальные quality/deployment checks.
+
+## 2026-12-29 — E2E пользовательские сценарии
+
+- **Did:** Добавлен `e2e/cart.spec.ts` со сценариями добавления товара, изменения количества, сохранения корзины при переходах и перезагрузке, а также переключения темы. Стартовый smoke-тест пока остаётся в `e2e/example.spec.ts`.
+- **Options considered:** Один файл с основными journey-сценариями или отдельные файлы по сценариям; inline role locators или page-object helper. Критерии: читаемость, дублирование и соответствие видимому поведению. Чтение: Playwright links в `docs/README.md`.
+- **Decision & justification:** Основные journey-сценарии собраны в одном `cart.spec.ts`, как выбрано ранее; селекторы используют роли и доступные имена элементов.
+- **Concepts explained:** Playwright создаёт отдельный browser context для каждого теста; без `storageState` localStorage изолирован между тестами.
+- **Verification:** `pnpm e2e` — 5 passed; webServer выполнил `pnpm build` и запустил production preview.
+- **TODO:** Решить, оставлять ли стартовый smoke-файл отдельно; проверить live deployment.
+
+## 2026-12-29 — Note: Финальные проверки и deployment
+
+- Пользователь сообщил, что `pnpm lint` и `pnpm format` проходят; deployment выполняется.
