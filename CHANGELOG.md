@@ -81,4 +81,13 @@
 - **Decision & justification:** Управление корзиной подключено к Zustand actions согласно ранее выбранной архитектуре глобальной корзины.
 - **Concepts explained:** Компонент получает данные товара по `productId`, а изменения отправляет через store actions.
 - **Verification:** `pnpm test` — 4 test files passed, 15 tests passed.
-- **TODO:** Реализовать theme context и переключатель темы.
+- **TODO:** Реализовать E2E-сценарии пользовательских journeys.
+
+## 2026-12-28 — Тема и полная проверка unit-тестов
+
+- **Did:** Добавлены typed `ThemeContext` и `ThemeProvider`; кнопка в `Header` переключает тему, а `useEffect` ставит `data-theme` на `<html>`. Добавлены тесты контекста, Header и индикатора товара в каталоге.
+- **Options considered:** React Context или Zustand для темы. Критерии: частота изменения и число потребителей; чтение: `docs/context-api.md` → Understanding Context API.
+- **Decision & justification:** Тема остаётся в Context согласно ранее выбранному решению: она редко меняется и нужна всему приложению.
+- **Concepts explained:** Provider передаёт тему и действие переключения потребителям; DOM-атрибут обновляется в effect.
+- **Verification:** `pnpm test` — 7 test files passed, 20 tests passed. `pnpm coverage` — 98.8% statements, 91.66% branches, 100% functions и lines.
+- **TODO:** Заменить smoke-only E2E на сценарии добавления в корзину, изменения количества, переходов/перезагрузки и переключения темы.

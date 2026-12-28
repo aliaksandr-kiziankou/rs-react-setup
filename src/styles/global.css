@@ -12,6 +12,7 @@
   --accent: #a78bfa;
   --danger: #ff7b7b;
   --border: #202631;
+  --card-background: #75dce5;
 
   --border-width: 3px;
   --radius: 12px;
@@ -39,6 +40,7 @@
   --accent: #a78bfa;
   --danger: #ff7b7b;
   --border: #11151c;
+  --card-background: #263652b9;
 }
 
 /* Base */
@@ -243,7 +245,7 @@ main > h2 {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-bottom: var(--border-width) solid var(--border);
-  background: var(--secondary);
+  background: var(--card-background);
 }
 
 .product__info {
