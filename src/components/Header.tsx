@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router';
+import { CartSummary } from './CartSummary';
 
 export function Header() {
   return (
@@ -7,10 +8,9 @@ export function Header() {
       <nav aria-label="Main navigation">
         <NavLink to="/products">Products</NavLink>
 
-        <NavLink to="/cart">
+        <NavLink to="/cart" aria-label="Cart">
           Cart
-          <span>0 items</span>
-          <span>$0.00</span>
+          <CartSummary />
         </NavLink>
       </nav>
 
