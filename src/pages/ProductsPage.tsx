@@ -5,11 +5,11 @@ export function ProductsPage() {
   const products = useCartStore((state) => state.products);
 
   return (
-    <div className="products-grid">
+    <div className="products__grid">
       {products.map((product) => (
-        <article key={product.id} className="product-card">
+        <article key={product.id} className="product__card">
           <img src={`${import.meta.env.BASE_URL}${product.image.slice(1)}`} alt={product.name} />
-          <div className="product-info">
+          <div className="product__info">
             <h2>{product.name}</h2>
             <p>${product.price}</p>
           </div>
