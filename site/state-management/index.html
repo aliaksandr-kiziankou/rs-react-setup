@@ -24,4 +24,12 @@
   <body>
     <div id="root"></div>
   </body>
+  <script>
+    const redirect = sessionStorage.getItem('spa-redirect');
+
+    if (redirect) {
+      sessionStorage.removeItem('spa-redirect');
+      history.replaceState(null, '', redirect);
+    }
+  </script>
 </html>
