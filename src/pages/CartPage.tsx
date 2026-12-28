@@ -20,7 +20,7 @@ export function CartPage() {
         if (!product) return null;
 
         return (
-          <article key={item.productId} className="cart-item__card">
+          <article key={item.productId} aria-label={product.name} className="cart-item__card">
             <img src={`${import.meta.env.BASE_URL}${product.image.slice(1)}`} alt={product.name} />
             <div className="product__info">
               <h2>{product.name}</h2>

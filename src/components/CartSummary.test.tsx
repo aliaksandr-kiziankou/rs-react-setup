@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { CartSummary } from './CartSummary';
 import { useCartStore } from '../store/cartStore';
+import { CartSummary } from './CartSummary';
 
 beforeEach(() => {
   useCartStore.setState({ cartItems: [] });
