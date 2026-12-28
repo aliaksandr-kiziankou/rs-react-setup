@@ -6,34 +6,34 @@ import products from '../data/products.json';
 export const useCartStore = create<CartState>()(
   persist(
     (set) => ({
-      items: [],
+      cartItems: [],
       products,
       addProduct: (productId) =>
         set((state) => {
-          const itemInCart = state.items.find((item) => item.productId === productId);
+          const itemInCart = state.cartItems.find((item) => item.productId === productId);
 
           if (itemInCart) {
             return {
-              items: state.items.map((item) =>
+              cartItems: state.cartItems.map((item) =>
                 item.productId === productId ? { ...item, quantity: item.quantity + 1 } : item,
               ),
             };
           }
 
           return {
-            items: [...state.items, { productId, quantity: 1 }],
+            cartItems: [...state.cartItems, { productId, quantity: 1 }],
           };
         }),
       removeProduct: (productId) =>
         set((state) => {
           return {
-            items: state.items.filter((item) => item.productId !== productId),
+            cartItems: state.cartItems.filter((item) => item.productId !== productId),
           };
         }),
       increaseQuantity: (productId) =>
         set((state) => {
           return {
-            items: state.items.map((item) =>
+            cartItems: state.cartItems.map((item) =>
               item.productId === productId ? { ...item, quantity: item.quantity + 1 } : item,
             ),
           };
@@ -41,7 +41,7 @@ export const useCartStore = create<CartState>()(
       decreaseQuantity: (productId) =>
         set((state) => {
           return {
-            items: state.items.map((item) =>
+            cartItems: state.cartItems.map((item) =>
               item.productId === productId && item.quantity > 1
                 ? { ...item, quantity: item.quantity - 1 }
                 : item,
@@ -52,7 +52,7 @@ export const useCartStore = create<CartState>()(
     {
       name: 'cart-storage',
       partialize: (state) => ({
-        items: state.items,
+        cartItems: state.cartItems,
       }),
     },
   ),
