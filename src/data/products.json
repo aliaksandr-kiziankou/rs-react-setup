@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "name": "Portal Gun",
+    "price": 299.99,
+    "image": "/images/portal-gun.png"
+  },
+  {
+    "id": 2,
+    "name": "Plumbus",
+    "price": 49.99,
+    "image": "/images/plumbus.png"
+  },
+  {
+    "id": 3,
+    "name": "Mr. Meeseeks Box",
+    "price": 149.99,
+    "image": "/images/meeseeks-box.png"
+  },
+  {
+    "id": 4,
+    "name": "Interdimensional Goggles",
+    "price": 79.99,
+    "image": "/images/goggles.png"
+  },
+  {
+    "id": 5,
+    "name": "Mega Seeds",
+    "price": 29.99,
+    "image": "/images/mega-seeds.png"
+  },
+  {
+    "id": 6,
+    "name": "Butter Robot",
+    "price": 89.99,
+    "image": "/images/butter-robot.png"
+  },
+  {
+    "id": 7,
+    "name": "Time Crystal",
+    "price": 199.99,
+    "image": "/images/time-crystal.png"
+  },
+  {
+    "id": 8,
+    "name": "Schwifty Music Player",
+    "price": 59.99,
+    "image": "/images/music-player.png"
+  },
+  {
+    "id": 9,
+    "name": "Rick's Flask",
+    "price": 24.99,
+    "image": "/images/ricks-flask.png"
+  },
+  {
+    "id": 10,
+    "name": "Interdimensional Alien Action Figure",
+    "price": 39.99,
+    "image": "/images/alien-figure.png"
+  },
+  {
+    "id": 11,
+    "name": "Morty's Mind Blower",
+    "price": 129.99,
+    "image": "/images/mind-blower.png"
+  },
+  {
+    "id": 12,
+    "name": "Council of Ricks Badge",
+    "price": 19.99,
+    "image": "/images/ricks-badge.png"
+  },
+  {
+    "id": 13,
+    "name": "Microverse Battery",
+    "price": 249.99,
+    "image": "/images/microverse-battery.png"
+  },
+  {
+    "id": 14,
+    "name": "Interdimensional Cable Remote",
+    "price": 69.99,
+    "image": "/images/cable-remote.png"
+  }
+]
